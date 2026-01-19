@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROMIX Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div id="admin-app" class="admin-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <div class="brand-title">ROMIX</div>
+          <div class="brand-sub">Panel Admin</div>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab is-active" data-tab="dashboard">Estadisticas</button>
+        <button class="tab" data-tab="products">Productos</button>
+        <button class="tab" data-tab="stock">Stock</button>
+        <button class="tab" data-tab="orders">Pedidos</button>
+      </nav>
+      <div class="top-actions">
+        <span id="admin-user" class="user-pill"></span>
+        <button id="logout-btn" class="btn ghost">Salir</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="tab-dashboard" class="tab-panel is-active">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Panel</div>
+            <h1>Estadisticas y reportes</h1>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Actualizado en vivo</span>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="dashboard-cards">
+          <article class="stat-card gradient-a">
+            <div class="stat-label">Ordenes creadas</div>
+            <div class="stat-value" id="stat-orders">0</div>
+          </article>
+          <article class="stat-card gradient-b">
+            <div class="stat-label">Cantidad de productos</div>
+            <div class="stat-value" id="stat-products">0</div>
+          </article>
+          <article class="stat-card gradient-c">
+            <div class="stat-label">Variantes con stock bajo</div>
+            <div class="stat-value" id="stat-low">0</div>
+          </article>
+          <article class="stat-card gradient-d">
+            <div class="stat-label">Productos agotados</div>
+            <div class="stat-value" id="stat-out">0</div>
+          </article>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Ordenes recientes</h3>
+            <span class="badge neutral" id="recent-count">0</span>
+          </div>
+          <div id="recent-orders" class="panel-body empty-state">
+            <p>No hay ordenes recientes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-products" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Catalogo</div>
+            <h1>Productos</h1>
+          </div>
+          <button id="add-product-btn" class="btn primary">+ Agregar producto</button>
+        </div>
+        <div class="filters-row">
+          <input id="product-search" type="search" placeholder="Buscar por nombre o tipo" />
+          <select id="product-section-filter">
+            <option value="">Seccion</option>
+          </select>
+          <select id="product-type-filter">
+            <option value="">Tipo</option>
+          </select>
+        </div>
+        <div id="products-list" class="list-stack"></div>
+      </section>
+
+      <section id="tab-stock" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Inventario</div>
+            <h1>Stock por producto</h1>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="table" id="stock-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoria</th>
+                <th>Stock total</th>
+                <th>Estado</th>
+                <th>Actualizado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-orders" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Ventas</div>
+            <h1>Pedidos</h1>
+          </div>
+        </div>
+        <div class="filters-row">
+          <input id="order-search" type="search" placeholder="Buscar por nombre, whatsapp o ID" />
+          <select id="order-status-filter">
+            <option value="">Estado</option>
+            <option value="created">Creado</option>
+            <option value="confirmed">Confirmado</option>
+            <option value="cancelled">Cancelado</option>
+          </select>
+        </div>
+        <div class="table-card">
+          <table class="table" id="orders-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Items</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="login-panel" class="login-panel">
+    <form id="login-form" class="login-card">
+      <div class="login-title">Acceso administrador</div>
+      <p class="login-sub">Ingresa tus credenciales para continuar.</p>
+      <label class="field">
+        Usuario
+        <input type="text" id="login-user" required />
+      </label>
+      <label class="field">
+        Clave
+        <input type="password" id="login-pass" required />
+      </label>
+      <button class="btn primary" type="submit">Ingresar</button>
+      <div id="login-error" class="error-text"></div>
+    </form>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-host" class="modal-host"></div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
